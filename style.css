@@ -14,7 +14,7 @@ a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1.5px}a:ho
 h2{font-size:clamp(30px,3.5vw,50px);line-height:1.04;font-weight:800;font-stretch:112%;letter-spacing:-.022em;text-wrap:balance}
 button{font:700 17px/1 "Mona Sans",system-ui,sans-serif;min-height:48px;padding:0 20px;border:0;border-radius:0;background:var(--ink);color:var(--paper);cursor:pointer}
 button:hover{background:var(--hot);color:var(--on-hot)}button:disabled{opacity:.55;cursor:progress}
-.links{display:flex;flex-wrap:wrap;gap:2px 24px}.links a{font-weight:650;padding-block:9px}
+.links{display:flex;flex-wrap:wrap;gap:2px 24px}.links a,.links span{padding-block:9px}.links a{font-weight:650}
 .scroll{overflow-x:auto}
 
 /* Top */

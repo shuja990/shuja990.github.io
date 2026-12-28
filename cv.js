@@ -17,6 +17,7 @@ const CV = [
   ['Freelance', 'Deployment on AWS and DigitalOcean'],
   ['Wallet project', 'NestJS and PostgreSQL ledger with TypeORM, Docker, Swagger (OpenAPI), Jest unit tests and end-to-end tests'],
   ['LifePilot', 'AI agents in TypeScript on Gemini, Groq and DeepSeek, with Next.js, PostgreSQL and a GitHub Actions scheduler'],
+  ['SmartFormBot', 'Playwright and Puppeteer browser automation on Node.js, set up with JSON schema files'],
   ['PR Review', 'Claude (Anthropic) code reviews with React, Vite, Tailwind, Express and SQLite'],
   ['domquake', 'Playwright test tooling, published on npm'],
   ['Skills list', 'Redux, React Query, Shadcn, Mantine, Material UI, GraphQL (Apollo), REST, background jobs and queues, Mongoose, Puppeteer, PM2, Postman, Git, HTML, CSS, Copilot, Cursor, Claude Code, Firebase, Shopify, Twilio, Cloudinary, Plaid, Google Maps'],
