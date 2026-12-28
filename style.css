@@ -73,20 +73,24 @@ figcaption>p{max-width:64ch;flex:1 1 340px}#flow-note{flex:0 1 auto;font-weight:
 .checks{margin:20px 0 12px;font-size:16px}.checks .flag{color:var(--bad);font-weight:600}
 .gate{margin-top:20px;padding:20px;border:2px solid var(--hot)}.gate:focus{outline:0}.gate p{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 
-#ledger{background:var(--sky)}
-.wallets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:26px}
-.wallets h3{font-size:19px;font-weight:750;line-height:1.25}
-.wallets .sum{display:grid;grid-template-columns:auto auto;justify-content:start;gap:0 26px;margin:12px 0 14px}
-.wallets .sum span{font-size:15px}.wallets .sum b{grid-row:2;font-size:clamp(28px,3vw,42px);line-height:1.1;font-weight:850;font-stretch:108%;letter-spacing:-.02em}
-.wallets li{display:grid;grid-template-columns:minmax(0,1fr) 66px;gap:10px;align-items:center;height:27px;font-size:15px}
-.wallets li i{display:block;position:relative;height:16px}
-.wallets i u{position:absolute;top:7px;height:2px;background:currentColor;opacity:.4}
-.wallets i s{position:absolute;top:0;height:16px;background:var(--ink)}
-.wallets .no{color:var(--soft)}.wallets .no s{background:none;border:2px solid var(--ink)}
-.wallets .over{font-weight:700;color:var(--bad)}.wallets .over s{background:var(--bad)}
-.wallets .end{margin-top:12px;font-size:16px;min-height:4.7em}
-.play i{animation:wipe 2s linear both}@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 -2px 0 0)}}
-.play li span,.play .sum b,.play .end{animation:show .01s linear var(--at,2s) both}@keyframes show{from{opacity:0}}
+#chatbot{background:var(--sky)}
+#asks{display:grid;gap:8px}
+#asks button{text-align:left;line-height:1.3;padding:12px 16px;background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+#asks button:hover{background:var(--hot);color:var(--on-hot)}#asks button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+@media(min-width:901px){#chatbot .rig{min-height:810px}}
+#chatbot .button{background:var(--ink);color:var(--paper)}#chatbot .button:hover{background:var(--hot);color:var(--on-hot)}
+#reply h3{font-size:19px;font-weight:750;line-height:1.25;margin:26px 0 10px}
+#reply ol li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:12px;align-items:center;padding:6px 0;font-size:16px;line-height:1.35;color:var(--soft)}
+#reply ol i{font:700 14px/22px "Mona Sans",system-ui,sans-serif;text-align:center;border:2px solid currentColor}
+#reply ol em{font-style:normal;font-size:15px}
+#reply .used{color:var(--ink);font-weight:650}#reply .used i{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.said{display:grid;gap:10px;padding:20px;background:var(--paper);font-size:18px;line-height:1.5}
+.said ul{display:grid;gap:4px}
+.cite{display:inline-block;min-width:22px;margin-right:3px;padding:0 5px;background:var(--ink);color:var(--paper);font-size:14px;font-weight:700;line-height:22px;text-align:center;text-decoration:none}.cite:hover{background:var(--hot);color:var(--on-hot)}
+.note{margin-top:14px;font-size:15px;color:var(--soft)}
+.play>*{animation:show .3s ease-out both}.play>:nth-child(3),.play>:nth-child(4){animation-delay:.9s}
+.play li{animation:show .25s ease-out both}.play li:nth-child(2){animation-delay:.1s}.play li:nth-child(3){animation-delay:.2s}.play li:nth-child(4){animation-delay:.3s}.play li:nth-child(5){animation-delay:.4s}.play li:nth-child(6){animation-delay:.5s}.play li:nth-child(7){animation-delay:.6s}
+.play .said li{animation:none}@keyframes show{from{opacity:0;transform:translateY(5px)}}
 
 #fit label{display:block;font-weight:700;margin-bottom:8px}#fit label small{font-size:15px;font-weight:450;color:var(--soft)}
 textarea{display:block;width:100%;outline:2px solid var(--ink);font:16px/1.5 "Mona Sans",system-ui,sans-serif;color:#17120f;background:#fff;border:0;border-radius:0;padding:16px;resize:vertical}
@@ -121,8 +125,7 @@ footer>div{padding:clamp(40px,6vw,96px) var(--gutter) clamp(32px,4vw,56px) 0;dis
 @media(max-width:560px){
   body{font-size:16.5px}header nav{justify-content:space-between;gap:0 12px;font-size:15.5px}
   .bench{padding:14px}.reach a{padding:0 13px}
-  .wallets{gap:20px}.wallets li{grid-template-columns:minmax(0,1fr) 58px;gap:7px;font-size:14px}.wallets .sum{gap:0 14px}.wallets .sum span{font-size:14px}.wallets .sum b{font-size:23px}
   #fit-list div,.plan{grid-template-columns:minmax(0,1fr)}
   #crew li{grid-template-columns:82px minmax(0,1fr)}#crew i{grid-column:2}#crew li:nth-child(n+4) i{display:none}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#flow .run{display:none}#flow .done{transition:none}.play *{animation:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#flow .run{display:none}#flow .done{transition:none}.play,.play *{animation:none!important}}

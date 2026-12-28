@@ -189,75 +189,52 @@ const svgEl = (tag, attrs, text) => {
   button.addEventListener('click', shake);
 }
 
-// ------------------------------------------------ ten withdrawals
+// ------------------------------------------------ the chatbot
 {
-  const START = 5000; // money is counted in whole cents, never in fractions
-  const ASK = 1000;
-  const money = (cents) => `${Math.floor(cents / 100)}.${String(cents % 100).padStart(2, '0')}`;
-  const between = (a, b) => a + Math.random() * (b - a);
-
-  /** No lock: everyone reads whenever they like, then saves what they worked out. */
-  const loose = (arrivals) => {
-    let balance = START;
-    const jobs = arrivals.map((at) => ({ at, start: at, end: at + between(70, 190) }));
-    const steps = jobs.flatMap((j) => [{ t: j.start, j, read: true }, { t: j.end, j }]).sort((a, b) => a.t - b.t);
-    for (const { j, read } of steps) {
-      if (read) { j.saw = balance; j.paid = j.saw >= ASK; } else if (j.paid) balance = j.saw - ASK;
+  const asks = $('asks');
+  const reply = $('reply');
+  // Saved answers use a little Markdown: **bold**, "* " lists and [1] for a source.
+  const write = (node, text, found) => {
+    for (const part of text.split(/(\*\*.+?\*\*|\[[\d, ]+\])/)) {
+      if (part.startsWith('**')) node.append(el('b', part.slice(2, -2)));
+      else if (part.startsWith('[')) {
+        for (const n of part.match(/\d+/g)) {
+          const a = el('a', n, 'cite');
+          a.href = found[n - 1][1];
+          a.setAttribute('aria-label', `Source ${n}: ${found[n - 1][0]}`);
+          node.append(a);
+        }
+      } else node.append(part);
     }
-    return { jobs, balance };
+    return node;
   };
-  /** With a lock: one request at a time may read and save. The rest queue. */
-  const locked = (arrivals) => {
-    let balance = START;
-    let free = 0;
-    const jobs = arrivals.map((at) => {
-      const j = { at, start: Math.max(at, free) };
-      j.saw = balance;
-      j.paid = balance >= ASK;
-      if (j.paid) balance -= ASK;
-      j.end = j.start + (j.paid ? between(45, 75) : 18);
-      free = j.end + 3;
-      return j;
+  const show = (saved, button, play) => {
+    for (const b of asks.children) b.setAttribute('aria-pressed', b === button);
+    const { answer, found } = saved;
+    const used = new Set((answer.match(/\[[\d, ]+\]/g) || []).flatMap((m) => m.match(/\d+/g).map(Number)));
+    const list = el('ol');
+    found.forEach(([title], i) => {
+      const li = el('li', null, used.has(i + 1) ? 'used' : '');
+      li.append(el('i', i + 1), el('span', title), el('em', used.has(i + 1) ? 'used' : 'not used'));
+      list.append(li);
     });
-    return { jobs, balance };
-  };
-
-  const show = (box, title, { jobs, balance }, scale, play) => {
-    const paid = jobs.filter((j) => j.paid).length;
-    const extra = paid * ASK - START;
-    const sum = el('div', null, 'sum');
-    sum.append(el('span', 'Paid out'), el('span', 'Balance'), el('b', money(paid * ASK)), el('b', money(balance)));
-    const rows = el('ol');
-    let given = 0;
-    for (const j of [...jobs].sort((a, b) => a.end - b.end)) { if (j.paid) j.over = ++given * ASK > START; }
-    for (const j of jobs) {
-      const li = el('li', null, j.paid ? (j.over ? 'over' : '') : 'no');
-      const lane = el('i');
-      const queue = el('u');
-      queue.style.cssText = `left:${j.at / scale * 100}%;width:${(j.start - j.at) / scale * 100}%`;
-      const work = el('s');
-      work.style.cssText = `left:${j.start / scale * 100}%;width:${Math.max((j.end - j.start) / scale * 100, 1.5)}%`;
-      lane.append(queue, work);
-      const word = el('span', j.paid ? 'paid' : 'refused');
-      word.style.setProperty('--at', `${j.end / scale * 2}s`);
-      li.append(lane, word);
-      rows.append(li);
+    const said = el('div', null, 'said');
+    for (const line of answer.split('\n').filter(Boolean)) {
+      if (!line.startsWith('* ')) { said.append(write(el('p'), line, found)); continue; }
+      if (said.lastChild?.localName !== 'ul') said.append(el('ul'));
+      said.lastChild.append(write(el('li'), line.slice(2), found));
     }
-    const end = el('p', extra > 0 ? `${money(extra)} more than the wallet ever held, and the balance still looks fine.` : 'Every request saw the true balance. Nothing was lost.', 'end');
-    box.className = '';
-    box.replaceChildren(el('h3', title), sum, rows, end);
-    if (play) { void box.offsetWidth; box.className = 'play'; }
+    reply.className = '';
+    reply.replaceChildren(el('h3', found.length ? `It found ${found.length} passages and used ${used.size}` : 'It found nothing that fits'), list, el('h3', 'It answered'), said);
+    if (play) { void reply.offsetWidth; reply.className = 'play'; }
   };
-  const run = (play) => {
-    const arrivals = Array.from({ length: 10 }, () => between(0, 170)).sort((a, b) => a - b);
-    const a = loose(arrivals);
-    const b = locked(arrivals);
-    const scale = Math.max(...a.jobs.map((j) => j.end), ...b.jobs.map((j) => j.end));
-    show($('loose'), 'Without a lock', a, scale, play);
-    show($('locked'), 'With a lock', b, scale, play);
-  };
-  run(false);
-  $('race').addEventListener('click', () => run(true));
+  for (const saved of ANSWERS) {
+    const button = el('button', saved.ask);
+    button.type = 'button';
+    button.addEventListener('click', () => show(saved, button, true));
+    asks.append(button);
+  }
+  show(ANSWERS[0], asks.firstChild, false);
 }
 
 // ------------------------------------------------ job ad against CV
