@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shuja Ali, full-stack developer</title>
+<meta name="description" content="Technical lead and full-stack developer in Islamabad. Three of my projects run on this page. Try to break them.">
+<link rel="canonical" href="https://shuja990.github.io/">
+<meta property="og:title" content="Shuja Ali, full-stack developer">
+<meta property="og:description" content="Three of my projects run on this page. Try to break them.">
+<meta property="og:url" content="https://shuja990.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://shuja990.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <nav aria-label="Page">
+    <a href="#break">Try to break it</a>
+    <a href="#built">Projects</a>
+    <a href="#jobs">Jobs</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <h1>Shuja Ali</h1>
+  <div class="intro">
+    <p>Technical lead and full-stack developer in Islamabad. I've been building for the web since 2020: payments, real-time apps and, lately, tools that work with AI models.</p>
+    <p>Three of my projects are running on this page. Go ahead and try to break them. <button type="button" id="hero-shake">Shake this page</button></p>
+  </div>
+  <figure>
+    <div id="drum"></div>
+    <canvas id="pen" height="64" aria-hidden="true"></canvas>
+    <figcaption>
+      <p>Every commit I've made in my public repositories, drawn the way a seismograph draws earthquakes. One line per year, one spike per day. <span id="pen-note">The white line is you: it picks up your pointer and your scrolling.</span></p>
+      <details><summary>See the numbers</summary><div class="scroll"><table id="drum-table"><thead><tr><th>Year</th><th>Commits</th><th>Days with commits</th><th>Busiest day</th></tr></thead><tbody></tbody></table></div></details>
+    </figcaption>
+  </figure>
+  <div id="tip" role="status" hidden></div>
+</header>
+
+<main>
+
+<section id="break" class="lab">
+  <div class="say">
+    <h2>Will your test still find the button next month?</h2>
+    <p>Automated tests find buttons with short pieces of code called locators. Many of them stop working the day somebody adds a banner. Worse, some quietly click the wrong thing and the test still passes.</p>
+    <p><b>domquake</b> makes those everyday changes on purpose and shows you which locators fail. Here it runs on this page. All five locators should find the link that says Email Shuja.</p>
+    <p class="links"><a href="https://shuja990.github.io/domquake/">Try it on your own HTML</a> <a href="https://www.npmjs.com/package/domquake">npm</a> <a href="https://github.com/shuja990/domquake">Code</a></p>
+  </div>
+  <div class="rig">
+    <div class="bench">
+      <ul class="reach" data-testid="reach">
+        <li><a class="way" data-testid="email" href="mailto:shujaali1234@gmail.com">Email Shuja</a></li>
+        <li><a class="way" href="https://linkedin.com/in/shujaali7">LinkedIn</a></li>
+        <li><a class="way" href="https://github.com/shuja990">GitHub</a></li>
+        <li><a class="way" href="https://www.npmjs.com/~shuja990">npm</a></li>
+      </ul>
+    </div>
+    <div class="act"><button type="button" id="shake">Shake this page</button><p id="shake-now" role="status">13 small changes, about seven seconds. Everything is put back.</p></div>
+    <ol id="lanes"></ol>
+  </div>
+</section>
+
+<section id="ledger" class="lab">
+  <div class="say">
+    <h2>What if ten withdrawals arrive at once?</h2>
+    <p>A wallet holds 50.00. Ten requests each ask for 10.00 at almost the same moment. If a request reads the balance before the others have saved theirs, the wallet pays out money it does not have.</p>
+    <p>The fix is a lock: each request waits its turn for the wallet. Five get paid, five are refused, and the balance ends on zero.</p>
+    <p>This is a small model running in your browser. The real project is a take-home task I built with NestJS and PostgreSQL. One of its tests fires ten simultaneous debits at a real database.</p>
+    <p class="links"><a href="https://github.com/shuja990/badrgo-backend-engineer-task">Code</a></p>
+  </div>
+  <div class="rig">
+    <div class="act"><button type="button" id="race">Send ten withdrawals</button><p>The timing is random, so every run is different.</p></div>
+    <div class="wallets">
+      <div id="loose"></div>
+      <div id="locked"></div>
+    </div>
+  </div>
+</section>
+
+<section id="fit" class="lab">
+  <div class="say">
+    <h2>Am I a fit for your job?</h2>
+    <p>Paste your job ad. The page looks up each skill in my CV and shows you where I used it. It also tells you what is missing.</p>
+    <p>No AI is involved and nothing leaves your browser. My resume agent works on the same idea: the AI writes, but plain code does the scoring, so the same CV always gets the same score.</p>
+    <p class="links"><a href="https://github.com/shuja990/resume-generator">Resume agent code</a></p>
+  </div>
+  <div class="rig">
+    <label for="ad">Job ad <small>(this one is a made-up sample, replace it with yours)</small></label>
+    <textarea id="ad" rows="7" spellcheck="false">We need a senior full-stack engineer for our payments team. You will build features in TypeScript, React and Node.js, look after our PostgreSQL database and keep our Stripe integration healthy. Real-time updates run on WebSockets and Redis. We deploy with Docker and GitHub Actions to AWS, and we are moving to Kubernetes and Terraform. Experience with LLM features, RAG or Go is a bonus.</textarea>
+    <p id="fit-sum" role="status"></p>
+    <dl id="fit-list"></dl>
+    <p id="fit-miss"></p>
+  </div>
+</section>
+
+<section id="built">
+  <h2>Other things I've built</h2>
+  <article>
+    <h3>LifePilot</h3>
+    <p>A planning assistant made of several AI agents. Tell it "a weekend in Lisbon under €400" and four of them research at the same time. Another checks the plan, using a model from a different company, so it isn't marking its own homework. Nothing with a real effect happens until a person says yes.</p>
+    <p class="links"><a href="https://lifepilot-web.onrender.com">Open it</a> <a href="https://github.com/shuja990/lifepilot-multiagent">Code</a></p>
+  </article>
+  <article>
+    <h3>Resume agent</h3>
+    <p>Give it your career notes and it writes a CV as Word and PDF. When it can't confirm something about you, it stops and asks. If you don't answer, it leaves the detail out.</p>
+    <p class="links"><a href="https://github.com/shuja990/resume-generator">Code</a></p>
+  </article>
+  <article>
+    <h3>PR Review</h3>
+    <p>Reads Bitbucket pull requests with Claude and leaves comments on the lines that need work. On the next push it only looks at the files that changed, and it keeps track of what each review cost.</p>
+    <p class="links"><a href="https://github.com/shuja990/pr-review-bot">Code</a></p>
+  </article>
+  <p class="more">Older work and client sites are on <a href="https://shujaali.netlify.app">my other portfolio</a>. Most of what I do at work is private.</p>
+</section>
+
+<section id="jobs">
+  <h2>Where I've worked</h2>
+  <ol>
+    <li>
+      <p class="when">Nov 2024 to now</p>
+      <div><h3>Technical Lead, Ropstam Solutions</h3>
+      <p>I decide how several projects fit together: data models, APIs and which service does what. I still write the hard parts myself, mostly Stripe payments and AI features. When production breaks, I find the cause, ship the fix and add something to stop it happening again.</p></div>
+    </li>
+    <li>
+      <p class="when">Jul 2023 to Nov 2024</p>
+      <div><h3>Team Lead, MERN Stack, Ropstam Solutions</h3>
+      <p>Led a team and spent most of my time coding. Built question answering over documents with LangChain, chat and live editing with Socket.io and Redis, and the AWS setup underneath. Moved JavaScript codebases to TypeScript.</p></div>
+    </li>
+    <li>
+      <p class="when">Jul 2022 to Jun 2023</p>
+      <div><h3>MERN Stack Developer, Ropstam Solutions</h3>
+      <p>Built whole apps, from database to screen. Added Stripe and PayPal subscriptions, made slow MongoDB reports faster, and tracked down memory leaks in Node.js.</p></div>
+    </li>
+    <li>
+      <p class="when">Apr 2020 to now</p>
+      <div><h3>Freelance developer, Fiverr and Upwork</h3>
+      <p>Around 50 projects for clients in finance, SaaS and online shops, from first call to deployment.</p></div>
+    </li>
+    <li>
+      <p class="when">2018 to 2022</p>
+      <div><h3>BSc Software Engineering, COMSATS University Islamabad</h3></div>
+    </li>
+  </ol>
+</section>
+
+</main>
+
+<footer id="contact">
+  <img src="shuja.jpg" width="400" height="400" alt="Shuja Ali, smiling slightly, in a blue T-shirt in front of palm leaves" loading="lazy">
+  <div>
+    <h2>Email is the quickest way to reach me</h2>
+    <p class="mail"><a href="mailto:shujaali1234@gmail.com">shujaali1234<wbr>@gmail.com</a></p>
+    <p class="links"><a href="https://linkedin.com/in/shujaali7">LinkedIn profile</a> <a href="https://github.com/shuja990">GitHub profile</a></p>
+    <p>I'm open to remote work.</p>
+    <p class="colophon">No framework and no trackers here. <a href="https://github.com/shuja990/shuja990.github.io">Read the source</a>. Set in <a href="https://github.com/github/mona-sans">Mona Sans</a>.</p>
+  </div>
+</footer>
+
+<script src="commits.js"></script>
+<script src="cv.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
