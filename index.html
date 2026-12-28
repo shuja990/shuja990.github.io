@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shuja Ali, senior full-stack and AI engineer</title>
-<meta name="description" content="Senior full-stack engineer in Islamabad, now at Bitsol Technologies. I build AI agents, payment systems and real-time web apps. Four of my projects run on this page.">
+<meta name="description" content="Senior full-stack engineer in Islamabad, now at Bitsol Technologies. I build AI agents, payment systems and real-time web apps. Four demos of my work run on this page.">
 <link rel="canonical" href="https://shuja990.github.io/">
 <meta property="og:title" content="Shuja Ali, senior full-stack and AI engineer">
-<meta property="og:description" content="I build AI agents, payment systems and real-time web apps. Four of my projects run on this page.">
+<meta property="og:description" content="I build AI agents, payment systems and real-time web apps. Four demos of my work run on this page.">
 <meta property="og:url" content="https://shuja990.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://shuja990.github.io/og.png">
@@ -28,7 +28,7 @@
   <h1>Shuja Ali</h1>
   <div class="intro">
     <p>I'm a senior full-stack engineer in Islamabad. I build AI agents for US healthcare clients at Bitsol Technologies. Before that I led teams that built payment systems and real-time web apps.</p>
-    <p>Four of my projects run on this page. Start with the AI planner: it looks things up, makes a plan and asks before it acts. <a class="button" href="#planner">Plan a trip</a></p>
+    <p>Four demos of my work run on this page. Start with the AI planner: it looks things up, makes a plan and asks before it acts. <a class="button" href="#planner">Plan a trip</a></p>
   </div>
   <figure>
     <div id="flow"><button type="button" id="flow-yes">Say yes</button></div>
@@ -74,8 +74,7 @@
     <h2>What if ten withdrawals arrive at once?</h2>
     <p>A wallet holds 50.00. Ten requests each ask for 10.00 at almost the same moment. If a request reads the balance before the others have saved theirs, the wallet pays out money it does not have.</p>
     <p>The fix is a lock: each request waits its turn for the wallet. Five get paid, five are refused, and the balance ends on zero.</p>
-    <p>This is a small model running in your browser. The real project is a take-home task I built with NestJS and PostgreSQL. One of its tests fires ten simultaneous debits at a real database.</p>
-    <p class="links"><a href="https://github.com/shuja990/badrgo-backend-engineer-task">Code</a></p>
+    <p>This is a small model running in your browser. In a real app the database holds the lock.</p>
   </div>
   <div class="rig">
     <div class="act"><button type="button" id="race">Send ten withdrawals</button><p>The timing is random, so every run is different.</p></div>
@@ -125,6 +124,11 @@
 
 <section id="built">
   <h2>Other things I've built</h2>
+  <article>
+    <h3>Formula 1 chatbot</h3>
+    <p>Ask who won a race. It looks up the answer in Wikipedia articles and race results first, then replies and numbers its sources. That way it knows about races that happened after the AI model was trained.</p>
+    <p class="links"><a href="https://f1-rag-chatbot.vercel.app">Open it</a></p>
+  </article>
   <article>
     <h3>Resume agent</h3>
     <p>Give it your career notes and it writes a CV as Word and PDF. When it can't confirm something about you, it stops and asks. If you don't answer, it leaves the detail out.</p>

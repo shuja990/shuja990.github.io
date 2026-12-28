@@ -2,7 +2,7 @@
 
 My portfolio: **https://shuja990.github.io**
 
-Four of my projects run on the page, so you can use them instead of reading about them.
+The page has four demos, so you can try my work instead of reading about it.
 
 - **The planner** is a small version of [LifePilot](https://github.com/shuja990/lifepilot-multiagent). It looks up weather, places and exchange rates live, makes a plan, checks it, and asks before it creates anything.
 - **Ten withdrawals** models a wallet with and without a row lock.

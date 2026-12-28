@@ -18,12 +18,12 @@ const CV = [
   ['MERN Developer, Ropstam', 'JWT login with refresh token rotation, and OAuth2'],
   ['MERN Developer, Ropstam', 'Faster MongoDB reports with compound indexes'],
   ['Freelance', 'Deployment on AWS and DigitalOcean'],
-  ['Wallet project', 'NestJS and PostgreSQL ledger with TypeORM, Docker, Swagger (OpenAPI), Jest unit tests and end-to-end tests'],
+  ['Formula 1 chatbot', 'RAG with Gemini and a PostgreSQL vector database (pgvector), in Next.js and TypeScript, on Vercel'],
   ['LifePilot', 'AI agents in TypeScript on Gemini, Groq and DeepSeek, with Next.js, PostgreSQL and a GitHub Actions scheduler'],
   ['SmartFormBot', 'Playwright and Puppeteer browser automation on Node.js, set up with JSON schema files'],
   ['PR Review', 'Claude (Anthropic) code reviews with React, Vite, Tailwind, Express and SQLite'],
   ['domquake', 'Playwright test tooling, published on npm'],
-  ['Skills list', 'Redux, React Query, Shadcn, Mantine, Material UI, GraphQL (Apollo), REST, background jobs and queues, Mongoose, Puppeteer, PM2, Postman, Git, HTML, CSS, Copilot, Cursor, Claude Code, Firebase, Shopify, Twilio, Cloudinary, Plaid, Google Maps'],
+  ['Skills list', 'NestJS, Docker, Jest, Swagger (OpenAPI), Redux, React Query, Shadcn, Mantine, Material UI, GraphQL (Apollo), REST, background jobs and queues, Mongoose, Puppeteer, PM2, Postman, Git, HTML, CSS, Copilot, Cursor, Claude Code, Firebase, Shopify, Twilio, Cloudinary, Plaid, Google Maps'],
   ['Working knowledge only', 'FastAPI, Lambda, CloudWatch, React Native, Sentry, GCP, Azure'],
 ];
 
